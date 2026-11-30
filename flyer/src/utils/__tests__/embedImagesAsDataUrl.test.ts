@@ -10,15 +10,15 @@ describe('blobOrUrlToDataUrl', () => {
 });
 
 describe('embedImagesAsDataUrl', () => {
-  it('preserves the cause and adds a hint when an image fails to load', async () => {
-    const cause = new Error('Network failed');
-    const fetchMock = vi.spyOn(globalThis, 'fetch').mockRejectedValue(cause);
+  it('preserves the cause and the recovery hint when an image fails to load', async () => {
     const root = document.createElement('div');
     root.innerHTML = '<img src="https://example.com/image.png">';
+    const cause = new Error('Image fetch failed.');
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockRejectedValue(cause);
 
     try {
       await expect(embedImagesAsDataUrl(root)).rejects.toMatchObject({
-        message: 'Network failed Re-upload the talk or sponsor image as a local file, or remove it.',
+        message: 'Image fetch failed. Re-upload the talk or sponsor image as a local file, or remove it.',
         cause,
       });
     } finally {

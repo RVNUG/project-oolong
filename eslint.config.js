@@ -81,6 +81,15 @@ export default [
       '@typescript-eslint/no-non-null-assertion': 'warn'
     }
   },
+
+  {
+    files: ['flyer/**/*.{ts,tsx}'],
+    languageOptions: {
+      parserOptions: {
+        project: ['./flyer/tsconfig.json', './flyer/tsconfig.node.json'],
+      }
+    }
+  },
   
   // JavaScript files configuration
   {
@@ -91,6 +100,7 @@ export default [
   {
     ignores: [
       'dist/**',
+      'flyer/dist/**',
       'node_modules/**',
       'coverage/**',
       'vite.config.ts',
