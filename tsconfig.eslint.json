@@ -18,5 +18,5 @@
     "allowSyntheticDefaultImports": true,
     "forceConsistentCasingInFileNames": true
   },
-  "include": ["src", "*.config.ts", "vitest.config.ts"]
+  "include": ["src", "*.config.ts", "vitest.config.ts", "flyer/src", "flyer/*.config.ts"]
 } 

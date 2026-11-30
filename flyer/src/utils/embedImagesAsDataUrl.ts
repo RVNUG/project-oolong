@@ -37,6 +37,7 @@ export async function embedImagesAsDataUrl(root: HTMLElement): Promise<void> {
             : '';
         throw new Error(
           `${error instanceof Error ? error.message : 'Image embed failed.'}${hint}`,
+          { cause: error },
         );
       }
     }),
