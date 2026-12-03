@@ -20,6 +20,25 @@
       "is_online": false
     },
     {
+      "id": "e-317668742",
+      "name": "Online: Agents & Arbiters-LangGraph.js talk",
+      "status": "upcoming",
+      "local_date": "2027-01-07",
+      "local_time": "18:00",
+      "description": "Join us for the online meeting about Agents & Arbiters: An Adventurer's Guide to Multi-Agent Collaboration with LangGraph.js present by Guy Royse.\n\nThis is an online meeting.",
+      "venue": {
+        "name": "Online Event",
+        "address_1": "",
+        "city": "",
+        "state": "",
+        "country": "us",
+        "zip": ""
+      },
+      "link": "https://www.meetup.com/roanoke-valley-net-user-group/events/317668742/",
+      "is_upcoming": true,
+      "is_online": true
+    },
+    {
       "id": "e-317566320",
       "name": "In Person: Code & Coffee, Saturday, January 16, 10am-1pm ET",
       "status": "upcoming",
@@ -54,6 +73,25 @@
         "zip": ""
       },
       "link": "https://www.meetup.com/roanoke-valley-net-user-group/events/317566325/",
+      "is_upcoming": true,
+      "is_online": false
+    },
+    {
+      "id": "e-317668758",
+      "name": "In Person: Docker talk by Michael Irwin TBD",
+      "status": "upcoming",
+      "local_date": "2027-03-04",
+      "local_time": "18:00",
+      "description": "This is an in-person meetup. Pizza and soft drinks will be provided.",
+      "venue": {
+        "name": "Medeco Security Locks, Inc.",
+        "address_1": "3625 Alleghany Dr, Salem, VA 24153, USA",
+        "city": "Salem",
+        "state": "VA",
+        "country": "us",
+        "zip": "24153"
+      },
+      "link": "https://www.meetup.com/roanoke-valley-net-user-group/events/317668758/",
       "is_upcoming": true,
       "is_online": false
     },
@@ -400,5 +438,5 @@
       "is_online": false
     }
   ],
-  "updated_at": "2026-11-27T09:29:02.669948"
+  "updated_at": "2026-12-02T22:27:38.813187"
 }
