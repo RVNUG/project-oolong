@@ -1,0 +1,486 @@
+.flyer-sheet {
+  --flyer-paper: #faf9f6;
+  --flyer-ink: #202020;
+  --flyer-muted: #505050;
+  --flyer-soft: #6e6e6e;
+  --flyer-accent: #5c2d91;
+  --flyer-rule: #e5e3d9;
+
+  width: 8.5in;
+  height: 11in;
+  background: var(--flyer-paper);
+  color: var(--flyer-ink);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Half-letter handbill (~5.5" tall) — two per Letter sheet */
+.flyer-page {
+  width: 8.5in;
+  height: 5.5in;
+  padding: 0.35in 0.28in 0.28in;
+  background: var(--flyer-paper);
+  color: var(--flyer-ink);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+  flex: 0 0 5.5in;
+}
+
+.flyer-cut {
+  position: relative;
+  flex: 0 0 0;
+  height: 0;
+  border-top: 1.5px dashed #8d8d8d;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.flyer-cut-label {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, -50%);
+  background: var(--flyer-paper);
+  color: #8d8d8d;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0 0.45rem;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  white-space: nowrap;
+}
+
+.flyer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.flyer-star {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.flyer-eyebrow {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+  color: var(--flyer-accent);
+}
+
+.flyer-group {
+  margin: 0.15rem 0 0;
+  font-size: 0.68rem;
+  color: var(--flyer-soft);
+}
+
+.flyer-rule {
+  height: 1px;
+  width: 100%;
+  background: var(--flyer-accent);
+  opacity: 0.2;
+  margin: 0.65rem 0 0.75rem;
+}
+
+.flyer-title {
+  margin: 0;
+  width: 100%;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.65rem;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.flyer-talk-image {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  width: 100%;
+  margin-top: 0.45rem;
+  margin-bottom: 0.15rem;
+  flex-shrink: 0;
+}
+
+.flyer-talk-image-frame {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.flyer-talk-image img {
+  display: block;
+  max-width: var(--talk-image-max-width, 72%);
+  max-height: var(--talk-image-max-height, 1.15in);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.flyer-talk-image--editable .flyer-talk-image-frame {
+  outline: 1px dashed rgba(92, 45, 145, 0.35);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.flyer-talk-image-handle {
+  position: absolute;
+  right: 0.35rem;
+  bottom: 0.15rem;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 2px solid var(--flyer-accent);
+  border-radius: 2px;
+  background: #fff;
+  cursor: nwse-resize;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+.flyer-talk-image-handle:hover {
+  background: #f3ecfb;
+}
+
+.flyer-talk-image-tools {
+  width: 100%;
+  margin-bottom: 0.35rem;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.35rem;
+}
+
+.flyer-talk-image-tools-toggle {
+  align-self: flex-start;
+  appearance: none;
+  border: 1px solid rgba(92, 45, 145, 0.35);
+  background: #fff;
+  color: var(--flyer-accent);
+  font: inherit;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.45rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.flyer-talk-image-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.45rem 0.55rem;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(92, 45, 145, 0.2);
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.flyer-talk-image-control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.65rem;
+  color: var(--flyer-muted);
+}
+
+.flyer-talk-image-control input[type='range'] {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--flyer-accent);
+}
+
+.flyer-meeting {
+  margin-top: 0.85rem;
+  padding: 0.45rem 0 0.45rem 0.65rem;
+  border-left: 3px solid var(--flyer-accent);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.flyer-meeting-label {
+  margin: 0 0 0.28rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--flyer-accent);
+}
+
+.flyer-takeaway {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--flyer-ink);
+  max-width: none;
+}
+
+.flyer-description {
+  margin: 0.45rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--flyer-muted);
+  max-width: none;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.flyer-extras {
+  margin: 0.45rem 0 0;
+  padding: 0 0 0 1.05rem;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: var(--flyer-soft);
+  columns: 2;
+  column-gap: 1.25rem;
+}
+
+.flyer-extras li + li {
+  margin-top: 0.15rem;
+}
+
+.flyer-speaker {
+  margin-top: 0.85rem;
+  width: 100%;
+}
+
+.flyer-speaker-name {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.flyer-speaker-role {
+  margin: 0.15rem 0 0;
+  font-size: 0.76rem;
+  color: var(--flyer-soft);
+  line-height: 1.3;
+}
+
+.flyer-spacer {
+  /* Fixed section gap — not flex-grow, so it won't open a huge empty band */
+  flex: 0 0 auto;
+  height: 0.9rem;
+}
+
+.flyer-footer {
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--flyer-rule);
+  margin-top: 0;
+  width: 100%;
+}
+
+.flyer-footer-main {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+}
+
+.flyer-logistics {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.flyer-datetime {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--flyer-accent);
+  line-height: 1.3;
+}
+
+.flyer-venue {
+  margin: 0.28rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.3;
+}
+
+.flyer-address {
+  margin: 0.1rem 0 0;
+  font-size: 0.74rem;
+  color: var(--flyer-muted);
+  line-height: 1.3;
+}
+
+.flyer-welcome {
+  margin: 0.4rem 0 0;
+  font-size: 0.74rem;
+  font-style: italic;
+  color: var(--flyer-soft);
+  line-height: 1.3;
+}
+
+.flyer-rsvp {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex: 0 0 auto;
+  margin-top: 0;
+}
+
+.flyer-qr,
+.flyer-qr-placeholder {
+  flex-shrink: 0;
+  width: 72px;
+  height: 72px;
+  background: #fff;
+  border: 1px solid #cfcfcf;
+}
+
+.flyer-qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.flyer-qr-placeholder {
+  display: grid;
+  place-items: center;
+  font-size: 0.65rem;
+  color: #8d8d8d;
+}
+
+.flyer-rsvp-copy {
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
+.flyer-rsvp-copy p {
+  margin: 0;
+}
+
+.flyer-rsvp-url {
+  color: var(--flyer-accent);
+  font-weight: 600;
+  margin-top: 0.1rem !important;
+}
+
+.flyer-sponsor {
+  margin-top: 0.35rem;
+  padding-top: 0.28rem;
+  border-top: 1px dashed #d6d6d6;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.58rem;
+  color: var(--flyer-soft);
+  letter-spacing: 0.04em;
+  width: 100%;
+}
+
+.flyer-sponsor-logo {
+  max-height: 22px;
+  max-width: 100px;
+  object-fit: contain;
+}
+
+.flyer-sponsor-name {
+  text-transform: uppercase;
+}
+
+/* PNG export: hide preview-only chrome and editable affordances */
+html.flyer-exporting .flyer-talk-image-tools,
+html.flyer-exporting .flyer-talk-image-handle,
+html.flyer-exporting .no-print {
+  display: none !important;
+}
+
+html.flyer-exporting .flyer-talk-image--editable .flyer-talk-image-frame {
+  outline: none !important;
+}
+
+@media print {
+  @page {
+    size: 8.5in 11in;
+    margin: 0;
+  }
+
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    width: 8.5in;
+    height: 11in;
+    overflow: hidden;
+  }
+
+  .flyer-sheet {
+    width: 8.5in;
+    height: 11in;
+    max-height: 11in;
+    overflow: hidden;
+    page-break-after: avoid;
+    break-after: avoid-page;
+    break-inside: avoid-page;
+    box-shadow: none;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Split the sheet evenly — fixed 5.5in×2 can round past 11in and spill a second page */
+  .flyer-page {
+    flex: 1 1 0;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    overflow: hidden;
+    page-break-inside: avoid;
+    break-inside: avoid-page;
+    box-shadow: none;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .flyer-cut {
+    flex: 0 0 0;
+    height: 0;
+    min-height: 0;
+    margin: 0;
+    border-top-width: 1px;
+    overflow: hidden;
+  }
+
+  /* Label sits outside the cut box and can inflate print page height */
+  .flyer-cut-label {
+    display: none !important;
+  }
+
+  .flyer-talk-image--editable .flyer-talk-image-frame {
+    outline: none !important;
+  }
+
+  /* Slightly tighter print rhythm when a talk image is present */
+  .flyer-talk-image {
+    margin-top: 0.35rem;
+    margin-bottom: 0.05rem;
+  }
+
+  .flyer-meeting {
+    margin-top: 0.65rem;
+  }
+
+  .flyer-spacer {
+    height: 0.5rem;
+  }
+}
