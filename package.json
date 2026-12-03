@@ -17,7 +17,7 @@
   },
   "dependencies": {
     "dotenv": "^18.0.10",
-    "lru-cache": "^11.5.3",
+    "lru-cache": "^11.5.4",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-helmet-async": "^3.2.0",
