@@ -2,11 +2,11 @@
   "events": [
     {
       "id": "e-317304849",
-      "name": "In Person-Roanoke: December Meetup at Buffalo Wild Wings near Valley View Mall",
+      "name": "Holiday Social at Valley View Buffalo Wild Wings",
       "status": "upcoming",
       "local_date": "2026-12-03",
       "local_time": "18:00",
-      "description": "Join us for the RVNUG December Meetup at Buffalo Wild Wings near Valley View Mall. Buffalo Wild Wings near Valley View is located at the old TGIF building. Look forward to seeing you there.",
+      "description": "Join us for the RV.NUG December Social at **Buffalo Wild Wings** near Valley View Mall. They used to be in the mall, but they moved over to the old TGI Friday's building across from Macy's",
       "venue": {
         "name": "Buffalo Wild Wings near Valley View Mall",
         "address_1": "4869 Valley View Blvd NW",
@@ -438,5 +438,5 @@
       "is_online": false
     }
   ],
-  "updated_at": "2026-12-02T22:27:38.813187"
+  "updated_at": "2026-12-04T01:48:01.486207"
 }
