@@ -1,25 +1,6 @@
 {
   "events": [
     {
-      "id": "e-317304849",
-      "name": "Holiday Social at Valley View Buffalo Wild Wings",
-      "status": "upcoming",
-      "local_date": "2026-12-03",
-      "local_time": "18:00",
-      "description": "Join us for the RV.NUG December Social at **Buffalo Wild Wings** near Valley View Mall. They used to be in the mall, but they moved over to the old TGI Friday's building across from Macy's",
-      "venue": {
-        "name": "Buffalo Wild Wings near Valley View Mall",
-        "address_1": "4869 Valley View Blvd NW",
-        "city": "Roanoke",
-        "state": "VA",
-        "country": "us",
-        "zip": ""
-      },
-      "link": "https://www.meetup.com/roanoke-valley-net-user-group/events/317304849/",
-      "is_upcoming": true,
-      "is_online": false
-    },
-    {
       "id": "e-317668742",
       "name": "Online: Agents & Arbiters-LangGraph.js talk",
       "status": "upcoming",
@@ -248,25 +229,6 @@
       "is_online": false
     },
     {
-      "id": "ep-315307111",
-      "name": "In Person: Code & Coffee, Saturday, June 20th, 10am-1pm ET",
-      "status": "past",
-      "local_date": "2026-06-20",
-      "local_time": "10:00",
-      "description": "Join us at Mill Mountain Coffee on Saturday, June 20th, 2026 from 10am-1pm ET for a period of collaboration and community-building! As a software developer or aspiring developer you're invited to meet fellow coders, work on projects, share knowledge, and enjoy good company in a relaxed and welcoming environment. Whether you're looking to learn from others, share your own expertise, or simply hand out with like-minded folks, our Code & Coffee event has got you covered.\n\nCome for the coffee, stay for the camaraderie! Our meetup is a judgement-free zone where you can be yourself, ask questions, and get support from fellow developers. You bring your projects, ideas, and enthusiasm, and we provide the atmosphere! See you there!",
-      "venue": {
-        "name": "Mill Mountain Coffee & Tea",
-        "address_1": "4309 Starkey Rd",
-        "city": "Roanoke",
-        "state": "VA",
-        "country": "us",
-        "zip": ""
-      },
-      "link": "https://www.meetup.com/roanoke-valley-net-user-group/events/315307111/",
-      "is_upcoming": false,
-      "is_online": false
-    },
-    {
       "id": "ep-315551619",
       "name": "In Person: Code & Coffee, Saturday, July 25th, 10am-1pm ET",
       "status": "past",
@@ -436,7 +398,26 @@
       "link": "https://www.meetup.com/roanoke-valley-net-user-group/events/317304831/",
       "is_upcoming": false,
       "is_online": false
+    },
+    {
+      "id": "ep-317304849",
+      "name": "Holiday Social at Valley View Buffalo Wild Wings",
+      "status": "past",
+      "local_date": "2026-12-03",
+      "local_time": "18:00",
+      "description": "Join us for the RV.NUG December Social at **Buffalo Wild Wings** near Valley View Mall. They used to be in the mall, but they moved over to the old TGI Friday's building across from Macy's",
+      "venue": {
+        "name": "Buffalo Wild Wings near Valley View Mall",
+        "address_1": "4869 Valley View Blvd NW",
+        "city": "Roanoke",
+        "state": "VA",
+        "country": "us",
+        "zip": ""
+      },
+      "link": "https://www.meetup.com/roanoke-valley-net-user-group/events/317304849/",
+      "is_upcoming": false,
+      "is_online": false
     }
   ],
-  "updated_at": "2026-12-04T01:48:01.486207"
+  "updated_at": "2026-12-05T08:51:02.020530"
 }
