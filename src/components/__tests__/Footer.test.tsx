@@ -4,13 +4,16 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import Footer from '../Footer';
 
 describe('Footer', () => {
+  const originalFonts = Object.getOwnPropertyDescriptor(document, 'fonts');
+
   afterEach(() => {
     vi.useRealTimers();
     vi.restoreAllMocks();
+    if (originalFonts) Object.defineProperty(document, 'fonts', originalFonts);
+    else Reflect.deleteProperty(document, 'fonts');
   });
 
   it('shows its skeleton then reveals social links, navigation, and current year', async () => {
-    const originalFonts = Object.getOwnPropertyDescriptor(document, 'fonts');
     Object.defineProperty(document, 'fonts', { configurable: true, value: { ready: Promise.resolve() } });
     vi.useFakeTimers();
 
@@ -28,8 +31,30 @@ describe('Footer', () => {
     expect(screen.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '/contact');
     expect(screen.getByText(new RegExp(String(new Date().getFullYear())))).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Showcase' })).not.toBeInTheDocument();
+  });
 
-    if (originalFonts) Object.defineProperty(document, 'fonts', originalFonts);
-    else Reflect.deleteProperty(document, 'fonts');
+  it('cancels the reveal timer on unmount', async () => {
+    Object.defineProperty(document, 'fonts', { configurable: true, value: { ready: Promise.resolve() } });
+    vi.useFakeTimers();
+
+    const { unmount } = render(<MemoryRouter><Footer /></MemoryRouter>);
+    await act(async () => { await Promise.resolve(); });
+    expect(vi.getTimerCount()).toBe(1);
+
+    unmount();
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it('does not schedule a reveal after unmount while fonts are loading', async () => {
+    let resolveFonts!: () => void;
+    const ready = new Promise<void>(resolve => { resolveFonts = resolve; });
+    Object.defineProperty(document, 'fonts', { configurable: true, value: { ready } });
+    vi.useFakeTimers();
+
+    const { unmount } = render(<MemoryRouter><Footer /></MemoryRouter>);
+    unmount();
+    await act(async () => { resolveFonts(); await ready; });
+
+    expect(vi.getTimerCount()).toBe(0);
   });
 });
