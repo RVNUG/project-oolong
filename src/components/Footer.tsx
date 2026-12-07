@@ -10,12 +10,21 @@ const Footer = () => {
   // When component mounts, set a small delay before showing content
   // This ensures the footer has a consistent height and position
   useEffect(() => {
+    let active = true;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
     // Reserve the space first, then show content to prevent layout shift
     document.fonts.ready.then(() => {
-      setTimeout(() => {
+      if (!active) return;
+      timer = setTimeout(() => {
         setIsContentVisible(true);
       }, 100);
     });
+
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
   }, []);
   
   // Show skeleton during initial load
