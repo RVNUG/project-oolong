@@ -11,6 +11,12 @@ updates:
     open-pull-requests-limit: 10
     labels:
       - dependencies
+    ignore:
+      # typescript-eslint still requires typescript <6.1.0; TypeScript 7.x
+      # does not ship the classic compiler API that the linter uses.
+      - dependency-name: typescript
+        versions:
+          - ">=7.0.0"
 
   - package-ecosystem: npm
     directory: /meetup-proxy
