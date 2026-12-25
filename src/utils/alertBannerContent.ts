@@ -1,6 +1,10 @@
 import { MeetupEvent } from '../types';
 import type { AlertBannerProps } from '../components/AlertBanner';
 import { formatFullDate, formatTime } from './dateFormatters';
+import {
+  getFeaturedHolidayMeetup,
+  isHolidayGreetingBannerActive
+} from './eventFilters';
 
 export const buildHolidayMeetupAlertBannerProps = (
   event: MeetupEvent
@@ -31,4 +35,27 @@ export const buildHolidayMeetupAlertBannerProps = (
         }
       : undefined
   };
+};
+
+export const buildHolidayGreetingAlertBannerProps = (): AlertBannerProps => ({
+  variant: 'holiday',
+  badge: 'Holiday',
+  title: "Happy holidays, we'll see you in the new year!",
+  description: "We're also changing our name to Roanoke Valley Devs.",
+  ariaLabel: 'Holiday greeting'
+});
+
+export const resolveHomeAlertBannerProps = ({
+  upcomingEvents,
+  now = new Date()
+}: {
+  upcomingEvents: MeetupEvent[];
+  now?: Date;
+}): AlertBannerProps | null => {
+  if (isHolidayGreetingBannerActive(now)) {
+    return buildHolidayGreetingAlertBannerProps();
+  }
+
+  const holidayMeetup = getFeaturedHolidayMeetup(upcomingEvents);
+  return holidayMeetup ? buildHolidayMeetupAlertBannerProps(holidayMeetup) : null;
 };

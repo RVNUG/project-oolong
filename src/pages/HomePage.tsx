@@ -10,10 +10,10 @@ import { getCanonicalUrl } from '../utils/seo';
 import { formatHeroEventCtaLabel } from '../utils/dateFormatters';
 import {
   cleanMeetupEventName,
-  getFeaturedHolidayMeetup,
-  getLatestPastTalk
+  getLatestPastTalk,
+  isHolidayGreetingBannerActive
 } from '../utils/eventFilters';
-import { buildHolidayMeetupAlertBannerProps } from '../utils/alertBannerContent';
+import { resolveHomeAlertBannerProps } from '../utils/alertBannerContent';
 import AlertBanner from '../components/AlertBanner';
 import '../assets/css/home.css';
 import { useState, useEffect, useRef } from 'react';
@@ -66,10 +66,8 @@ const HomePage = () => {
 
   const nextEvent = upcomingEvents[0];
   const latestPastTalk = getLatestPastTalk(pastEvents);
-  const holidayMeetup = getFeaturedHolidayMeetup(upcomingEvents);
-  const holidayBannerProps = holidayMeetup
-    ? buildHolidayMeetupAlertBannerProps(holidayMeetup)
-    : null;
+  const greetingBannerActive = isHolidayGreetingBannerActive();
+  const holidayBannerProps = resolveHomeAlertBannerProps({ upcomingEvents });
 
   // Function to fetch the latest YouTube video
   useEffect(() => {
@@ -259,7 +257,7 @@ const HomePage = () => {
       {/* Add structured data */}
       <JsonLd data={breadcrumbData} />
 
-      {!eventsLoading && !eventsError && holidayBannerProps && (
+      {holidayBannerProps && (greetingBannerActive || (!eventsLoading && !eventsError)) && (
         <AlertBanner {...holidayBannerProps} />
       )}
 
