@@ -46,7 +46,7 @@
     "eslint-plugin-react": "^7.37.4",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
-    "glob": "^15.0.11",
+    "glob": "^15.0.14",
     "globals": "^17.15.1",
     "jsdom": "^31.3.0",
     "sanitize-html": "^2.19.0",
