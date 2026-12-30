@@ -68,3 +68,21 @@ export const getFeaturedHolidayMeetup = (
       e.local_date === HOLIDAY_MEETUP_DATE && isBuffaloWildWingsMeetup(e)
   );
 };
+
+const HOLIDAY_GREETING_START = '2026-12-23';
+const HOLIDAY_GREETING_END = '2027-01-07';
+
+const toLocalDateStamp = (date: Date): string => {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
+
+/**
+ * Seasonal homepage greeting window: December 23, 2026 through January 7, 2027.
+ */
+export const isHolidayGreetingBannerActive = (now: Date = new Date()): boolean => {
+  const today = toLocalDateStamp(now);
+  return today >= HOLIDAY_GREETING_START && today <= HOLIDAY_GREETING_END;
+};

@@ -3,7 +3,8 @@ import {
   cleanMeetupEventName,
   getFeaturedHolidayMeetup,
   getLatestPastTalk,
-  isCodeAndCoffeeEvent
+  isCodeAndCoffeeEvent,
+  isHolidayGreetingBannerActive
 } from '../eventFilters';
 import { MeetupEvent } from '../../types';
 
@@ -94,6 +95,18 @@ describe('eventFilters', () => {
 
     it('returns undefined when no matching event', () => {
       expect(getFeaturedHolidayMeetup([event({ id: 'coffee', name: 'Code & Coffee' })])).toBeUndefined();
+    });
+  });
+
+  describe('isHolidayGreetingBannerActive', () => {
+    it('is active from December 23, 2026 through January 7, 2027', () => {
+      expect(isHolidayGreetingBannerActive(new Date(2026, 11, 23))).toBe(true);
+      expect(isHolidayGreetingBannerActive(new Date(2027, 0, 7))).toBe(true);
+    });
+
+    it('is inactive before the window and after January 7, 2027', () => {
+      expect(isHolidayGreetingBannerActive(new Date(2026, 11, 22))).toBe(false);
+      expect(isHolidayGreetingBannerActive(new Date(2027, 0, 8))).toBe(false);
     });
   });
 });

@@ -37,4 +37,28 @@ describe('AlertBanner', () => {
     expect(meetupLink).toHaveAttribute('href', 'https://www.meetup.com/example');
     expect(meetupLink).toHaveAttribute('target', '_blank');
   });
+
+  it('renders the greeting without an actions row when no buttons are provided', () => {
+    renderWithRouter(
+      <AlertBanner
+        variant="holiday"
+        badge="Holiday"
+        title="Happy holidays, we'll see you in the new year!"
+        description="We're also changing our name to Roanoke Valley Devs."
+        ariaLabel="Holiday greeting"
+      />
+    );
+
+    expect(screen.getByRole('region', { name: 'Holiday greeting' })).toHaveClass(
+      'alert-banner--holiday'
+    );
+    expect(
+      screen.getByRole('heading', { name: "Happy holidays, we'll see you in the new year!" })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("We're also changing our name to Roanoke Valley Devs.")
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('link')).not.toBeInTheDocument();
+    expect(document.querySelector('.alert-banner__actions')).not.toBeInTheDocument();
+  });
 });

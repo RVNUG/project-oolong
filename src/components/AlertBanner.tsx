@@ -16,7 +16,7 @@ export interface AlertBannerProps {
   title: string;
   description?: string;
   details?: string[];
-  primaryAction: AlertBannerAction;
+  primaryAction?: AlertBannerAction;
   secondaryAction?: AlertBannerAction;
   ariaLabel?: string;
   className?: string;
@@ -79,10 +79,12 @@ const AlertBanner = ({
             </ul>
           )}
         </div>
-        <div className="alert-banner__actions">
-          {renderAction(primaryAction, 'primary')}
-          {secondaryAction && renderAction(secondaryAction, 'secondary')}
-        </div>
+        {(primaryAction || secondaryAction) && (
+          <div className="alert-banner__actions">
+            {primaryAction && renderAction(primaryAction, 'primary')}
+            {secondaryAction && renderAction(secondaryAction, 'secondary')}
+          </div>
+        )}
       </div>
     </aside>
   );
