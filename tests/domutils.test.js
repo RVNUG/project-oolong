@@ -37,6 +37,28 @@ describe.each([
     expect(feed.items).toHaveLength(1);
     expect(feed.items[0].media).toHaveLength(1);
   });
+
+  it('handles a wide set of sibling nodes without quadratic parent traversal', async () => {
+    const { removeSubsets } = await import(resolveFromConsumer.resolve('domutils'));
+    let parentReads = 0;
+    const parent = { parent: null };
+    const nodes = Array.from({ length: 1000 }, () => ({
+      get parent() {
+        parentReads += 1;
+        return parent;
+      },
+    }));
+
+    expect(removeSubsets([...nodes])).toEqual(nodes);
+    expect(parentReads).toBeLessThan(10000);
+  });
+});
+
+it('preserves css-select queries with the overridden dependency', () => {
+  const { selectAll } = cssSelectRequire('css-select');
+  const document = parseDocument('<div><p class="a">one</p><p class="b"><b>two</b></p></div>');
+  const matches = selectAll('div > p:nth-child(2):has(b)', document.children);
+  expect(matches.map((node) => node.attribs.class)).toEqual(['b']);
 });
 
 it('preserves sanitization and SVG selector optimization', () => {
